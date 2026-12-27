@@ -1,0 +1,81 @@
+name: Offline Docker validation
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: offline-docker-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  offline-container:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: "3.13"
+
+      - name: Run unit and integration tests
+        run: python -m unittest discover -s tests -t . -v
+
+      - name: Build container
+        run: docker build --pull -t spark-task2:ci .
+
+      - name: Check image user and run built-in offline smoke test
+        run: |
+          set -euo pipefail
+          test "$(docker image inspect --format '{{.Config.User}}' spark-task2:ci)" = "10001:10001"
+          docker run --rm --network none --read-only --cap-drop ALL \
+            --security-opt no-new-privileges --tmpfs /tmp:rw,nosuid,nodev,size=128m \
+            spark-task2:ci
+          if docker run --rm --network none spark-task2:ci ingest; then
+            echo "Offline container unexpectedly accepted the ingestion command." >&2
+            exit 1
+          else
+            test "$?" -eq 2
+          fi
+
+      - name: Run mounted index offline with both identifier formats
+        run: |
+          set -euo pipefail
+          work="$RUNNER_TEMP/spark-ci"
+          mkdir -p "$work/data" "$work/output"
+          python -m spark.container prepare-smoke --directory "$work/data"
+          chmod 755 "$work" "$work/data"
+          chmod 777 "$work/output"
+          for field in record_id citation; do
+            docker run --rm --network none --read-only --cap-drop ALL \
+              --security-opt no-new-privileges --tmpfs /tmp:rw,nosuid,nodev,size=128m \
+              -v "$work/data:/data:ro" -v "$work/output:/output" \
+              spark-task2:ci run --index /data/index.sqlite \
+              --questions /data/questions.jsonl --output "/output/$field.jsonl" \
+              --team-id ci --submission-id ci --pmcids /data/pmcids.txt \
+              --config /app/config.json --identifier-field "$field"
+            docker run --rm --network none --read-only --cap-drop ALL \
+              --security-opt no-new-privileges --tmpfs /tmp:rw,nosuid,nodev,size=128m \
+              -v "$work/data:/data:ro" -v "$work/output:/output:ro" \
+              spark-task2:ci validate "/output/$field.jsonl" --strict \
+              --index /data/index.sqlite --pmcids /data/pmcids.txt \
+              --questions /data/questions.jsonl --identifier-field "$field"
+          done
+          docker run --rm --network none --read-only --cap-drop ALL \
+            --security-opt no-new-privileges --tmpfs /tmp:rw,nosuid,nodev,size=128m \
+            -v "$work/data:/data:ro" -v "$work/output:/output" \
+            spark-task2:ci run --index /data/index.sqlite \
+            --questions /data/questions.jsonl --output /output/repeat.jsonl \
+            --team-id ci --submission-id ci --pmcids /data/pmcids.txt \
+            --config /app/config.json --identifier-field record_id
+          cmp "$work/output/record_id.jsonl" "$work/output/repeat.jsonl"
+
+      - name: Report image size
+        run: docker image ls spark-task2:ci

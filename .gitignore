@@ -1,0 +1,18 @@
+# Publish only allowlisted source files. Challenge materials and corpus data stay local.
+/*
+!/.gitignore
+!/.dockerignore
+!/.github/
+!/spark/
+!/tests/
+!/scripts/
+!/Dockerfile
+!/README.md
+!/LICENSE
+!/benchmarks/
+!/config.json
+**/__pycache__/
+*.pyc
+*.sqlite
+*.sqlite-*
+ingest-state.json

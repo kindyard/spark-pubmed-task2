@@ -1,0 +1,6 @@
+*
+!spark/
+!spark/**
+!config.json
+**/__pycache__/
+!LICENSE

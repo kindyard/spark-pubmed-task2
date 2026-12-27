@@ -1,0 +1,11 @@
+{
+  "retrieval_limit": 60,
+  "max_sentences": 5,
+  "max_words": 100,
+  "min_coverage": 0.5,
+  "identifier_field": "record_id",
+  "detect_conflicts": true,
+  "include_study_context": true,
+  "min_evidence_score": 0.85,
+  "relative_score": 0.55
+}

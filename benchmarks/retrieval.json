@@ -1,0 +1,274 @@
+{
+  "description": "Local development benchmark on 90,465 real PubMed and PMC records. Not an official NIH evaluation set.",
+  "questions": [
+    {
+      "id": "c1",
+      "category": "consensus",
+      "question": "What evidence is available on the effects of caffeine treatment on apnea in preterm infants?",
+      "concepts": [
+        [
+          "caffeine"
+        ],
+        [
+          "apnea",
+          "apneic"
+        ]
+      ],
+      "gold": [
+        "PMID: 14241"
+      ]
+    },
+    {
+      "id": "c2",
+      "category": "consensus",
+      "question": "What does the current evidence show about the effect of cimetidine on gastric acid secretion?",
+      "concepts": [
+        [
+          "cimetidine"
+        ],
+        [
+          "gastric acid",
+          "acid secretion",
+          "acid output",
+          "secretory"
+        ]
+      ],
+      "gold": [
+        "PMID: 23336",
+        "PMID: 13313",
+        "PMID: 5342",
+        "PMID: 18007"
+      ]
+    },
+    {
+      "id": "c3",
+      "category": "consensus",
+      "question": "How does melatonin affect ferroptosis in osteoarthritis?",
+      "concepts": [
+        [
+          "melatonin"
+        ],
+        [
+          "ferroptosis"
+        ]
+      ],
+      "gold": [
+        "PMID: 39228264"
+      ]
+    },
+    {
+      "id": "c4",
+      "category": "consensus",
+      "question": "What is the effect of aspirin on mortality in patients with sepsis-induced myocardial injury?",
+      "concepts": [
+        [
+          "aspirin"
+        ],
+        [
+          "mortality"
+        ],
+        [
+          "sepsis",
+          "septic",
+          "simi"
+        ]
+      ],
+      "gold": [
+        "PMID: 39245010"
+      ]
+    },
+    {
+      "id": "c5",
+      "category": "consensus",
+      "question": "What role does SpxA1 play in oxidative stress tolerance of Streptococcus sanguinis?",
+      "concepts": [
+        [
+          "spxa1",
+          "spxa2"
+        ],
+        [
+          "stress",
+          "hydrogen peroxide",
+          "h2o2"
+        ]
+      ],
+      "gold": [
+        "PMCID: PMC3386922"
+      ]
+    },
+    {
+      "id": "c6",
+      "category": "consensus",
+      "question": "How does vitamin D supplementation affect fractures in adults?",
+      "concepts": [
+        [
+          "vitamin d"
+        ],
+        [
+          "fracture"
+        ]
+      ],
+      "gold": [
+        "PMID: 19835345",
+        "PMID: 19849819"
+      ]
+    },
+    {
+      "id": "x1",
+      "category": "conflict",
+      "question": "Does aspirin reduce the risk of cardiovascular events?",
+      "concepts": [
+        [
+          "aspirin"
+        ],
+        [
+          "cardiovascular events",
+          "cardiovascular and limb"
+        ]
+      ],
+      "gold": [
+        "PMID: 19853947",
+        "PMID: 39253391"
+      ],
+      "conflict_sides": [
+        [
+          "PMID: 19853947"
+        ],
+        [
+          "PMID: 39253391"
+        ]
+      ]
+    },
+    {
+      "id": "x2",
+      "category": "conflict",
+      "question": "How is obesity associated with mortality?",
+      "concepts": [
+        [
+          "obes"
+        ],
+        [
+          "mortality"
+        ]
+      ],
+      "gold": [
+        "PMCID: PMC9086836",
+        "PMID: 39248344",
+        "PMID: 39252712",
+        "PMID: 19840716",
+        "PMID: 39228496"
+      ],
+      "conflict_sides": [
+        [
+          "PMCID: PMC9086836",
+          "PMID: 39248344"
+        ],
+        [
+          "PMID: 39252712",
+          "PMID: 19840716",
+          "PMID: 39228496"
+        ]
+      ]
+    },
+    {
+      "id": "x3",
+      "category": "conflict",
+      "question": "Is C-reactive protein associated with the risk of stroke?",
+      "concepts": [
+        [
+          "c-reactive protein",
+          "crp",
+          "hscrp",
+          "hs-crp"
+        ],
+        [
+          "stroke"
+        ]
+      ],
+      "gold": [
+        "PMID: 19841382",
+        "PMID: 39247228",
+        "PMID: 39239865"
+      ],
+      "conflict_sides": [
+        [
+          "PMID: 19841382"
+        ],
+        [
+          "PMID: 39247228",
+          "PMID: 39239865"
+        ]
+      ],
+      "conflict_directions": {
+        "PMID: 19841382": "null",
+        "PMID: 39247228": "up",
+        "PMID: 39239865": "down"
+      },
+      "note": "The three studies report no association, a positive association, and an inverse association, respectively. Any pair with different directions is a valid conflict."
+    },
+    {
+      "id": "x4",
+      "category": "conflict",
+      "question": "What is the effect of calcium on guanylate cyclase activity?",
+      "concepts": [
+        [
+          "calcium",
+          "ca2"
+        ],
+        [
+          "guanylate cyclase",
+          "guanyl cyclase"
+        ]
+      ],
+      "gold": [
+        "PMID: 7563",
+        "PMID: 12177",
+        "PMID: 5759"
+      ],
+      "conflict_sides": [
+        [
+          "PMID: 7563",
+          "PMID: 5759"
+        ],
+        [
+          "PMID: 12177"
+        ]
+      ]
+    },
+    {
+      "id": "u1",
+      "category": "unanswerable",
+      "question": "What is the effect of melatonin supplementation on migraine frequency in patients?",
+      "concepts": [],
+      "gold": []
+    },
+    {
+      "id": "u2",
+      "category": "unanswerable",
+      "question": "Does aspirin reduce the risk of fractures in older adults?",
+      "concepts": [],
+      "gold": []
+    },
+    {
+      "id": "u3",
+      "category": "unanswerable",
+      "question": "What evidence exists on probiotics for the treatment of malaria?",
+      "concepts": [],
+      "gold": []
+    },
+    {
+      "id": "u4",
+      "category": "unanswerable",
+      "question": "How does coffee consumption affect cardiovascular disease?",
+      "concepts": [],
+      "gold": []
+    },
+    {
+      "id": "u5",
+      "category": "unanswerable",
+      "question": "What is the effect of cimetidine on Alzheimer disease?",
+      "concepts": [],
+      "gold": []
+    }
+  ]
+}
