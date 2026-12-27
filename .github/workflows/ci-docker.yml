@@ -75,7 +75,10 @@ jobs:
             --questions /data/questions.jsonl --output /output/repeat.jsonl \
             --team-id ci --submission-id ci --pmcids /data/pmcids.txt \
             --config /app/config.json --identifier-field record_id
-          cmp "$work/output/record_id.jsonl" "$work/output/repeat.jsonl"
+          # Output files are private to the container user; compare them without changing permissions.
+          sudo cmp "$work/output/record_id.jsonl" "$work/output/repeat.jsonl"
 
       - name: Report image size
-        run: docker image ls spark-task2:ci
+        run: |
+          docker image ls spark-task2:ci
+          docker image inspect --format 'Image size: {{.Size}} bytes' spark-task2:ci
